@@ -8,7 +8,7 @@ Entry for the make.fun bounty [The Funniest One-Line Excuse Your Elevator Gave f
 
 ## The line
 
-> I stopped between 7 and 8 on purpose: Floor 8 keeps using my emergency phone to order pizza, and today the kitchen is closed.
+> I stopped between 11 and 12 because a man read my 'max 8 persons' sign out loud, looked around, and counted.
 
 ## How to run
 
@@ -16,4 +16,4 @@ Entry for the make.fun bounty [The Funniest One-Line Excuse Your Elevator Gave f
 python3 main.py
 ```
 
-This writes the one-line entry (UTF-8, with a trailing newline) to `/output/entry.txt`, creating `/output` if needed. If `/output` cannot be created, it falls back to `./entry.txt` in the current directory.
+This writes the one-line entry (UTF-8) to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that environment variable is set.

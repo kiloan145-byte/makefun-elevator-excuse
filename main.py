@@ -2,32 +2,27 @@
 """Entry for the make.fun bounty: The Funniest One-Line Excuse Your
 Elevator Gave for Stopping Between Floors.
 
-Writes the one-line entry to /output/entry.txt.
+Writes the one-line entry to $MAKEFUN_OUTPUT_DIR/entry.txt, defaulting
+to /output/entry.txt. Standard library only.
 
-Why the line works: it is first-person elevator voice with a specific
-scene (stuck between 7 and 8), a petty real detail (Floor 8 abusing
-the emergency phone to order pizza), and a late punchline that lands
-on the final word, "closed" -- the elevator did not break down, it
-waited for the one day its revenge would sting most. The joke is
-never explained.
+Why the line works: first-person elevator voice, one specific
+passenger, a real machine detail (the 'max 8 persons' sign), a crowded
+scene between 11 and 12 that is never spelled out, and a punchline
+that lands on the final word, "counted". The joke is never explained.
 """
 
 import os
 import sys
 
 LINE = (
-    "I stopped between 7 and 8 on purpose: Floor 8 keeps using my "
-    "emergency phone to order pizza, and today the kitchen is closed."
+    "I stopped between 11 and 12 because a man read my "
+    "'max 8 persons' sign out loud, looked around, and counted."
 )
-
-OUTPUT_DIR = "/output"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
-FALLBACK_PATH = os.path.join(".", "entry.txt")
 
 
 def validate(line: str) -> bool:
     """Return True if the line satisfies the 1-160 character spec."""
-    return 1 <= len(line) <= 160
+    return 1 <= len(line) <= 160 and bool(line.strip()) and "\n" not in line
 
 
 def main() -> int:
@@ -38,23 +33,13 @@ def main() -> int:
         )
         return 1
 
-    target = OUTPUT_PATH
-    try:
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
-    except OSError:
-        target = FALLBACK_PATH
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
 
-    try:
-        with open(target, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-    except OSError:
-        if target == FALLBACK_PATH:
-            raise
-        target = FALLBACK_PATH
-        with open(target, "w", encoding="utf-8") as fh:
-            fh.write(LINE + "\n")
-
-    print(f"Wrote {len(LINE)} chars to {target}:")
+    print(f"Wrote {len(LINE)} chars to {path}:")
     print(LINE)
     return 0
 
